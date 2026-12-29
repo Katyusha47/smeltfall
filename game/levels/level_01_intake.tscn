@@ -41,6 +41,13 @@ size = Vector3(0.5, 8, 68)
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall_side"]
 size = Vector3(0.5, 8, 68)
 
+[sub_resource type="BoxMesh" id="BoxMesh_wall_end"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(25, 8, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_end"]
+size = Vector3(25, 8, 0.5)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_trigger"]
 size = Vector3(20, 4, 16)
 
@@ -100,6 +107,22 @@ mesh = SubResource("BoxMesh_wall_side")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 4, 0)
 shape = SubResource("BoxShape3D_wall_side")
 
+[node name="WallNorthMesh" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -34.25)
+mesh = SubResource("BoxMesh_wall_end")
+
+[node name="WallNorthShape" type="CollisionShape3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -34.25)
+shape = SubResource("BoxShape3D_wall_end")
+
+[node name="WallSouthMesh" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 34.25)
+mesh = SubResource("BoxMesh_wall_end")
+
+[node name="WallSouthShape" type="CollisionShape3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 34.25)
+shape = SubResource("BoxShape3D_wall_end")
+
 [node name="Arena1" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 script = ExtResource("4_arena")
@@ -124,6 +147,17 @@ collision_mask = 0
 shape = SubResource("BoxShape3D_door")
 
 [node name="Mesh" type="MeshInstance3D" parent="Arena1/Doors/NorthDoor"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="SouthDoor" type="StaticBody3D" parent="Arena1/Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 9)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Arena1/Doors/SouthDoor"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena1/Doors/SouthDoor"]
 mesh = SubResource("BoxMesh_door")
 
 [node name="Spawns" type="Node3D" parent="Arena1"]
@@ -188,6 +222,17 @@ collision_mask = 0
 shape = SubResource("BoxShape3D_door")
 
 [node name="Mesh" type="MeshInstance3D" parent="Arena2/Doors/NorthDoor"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="SouthDoor" type="StaticBody3D" parent="Arena2/Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 9)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Arena2/Doors/SouthDoor"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena2/Doors/SouthDoor"]
 mesh = SubResource("BoxMesh_door")
 
 [node name="Spawns" type="Node3D" parent="Arena2"]

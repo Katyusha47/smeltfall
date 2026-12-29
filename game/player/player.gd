@@ -132,7 +132,13 @@ func restart_checkpoint() -> void:
 	is_dead = false
 	_lunge_velocity = Vector3.ZERO
 	_lunge_timer = 0.0
+	_siphon_budget = combat_data.siphon_cap_per_second
 	health.revive_full()
+	for node: Node in get_tree().get_nodes_in_group(&"arenas"):
+		if node is Arena:
+			var arena := node as Arena
+			if arena.is_active:
+				arena.reset_arena()
 	if weapon_holder.active_weapon != null:
 		weapon_holder.active_weapon.cancel_input()
 	if weapon_holder.melee_weapon != null:

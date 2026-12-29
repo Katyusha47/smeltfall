@@ -148,6 +148,11 @@ func test_arena_waves_and_level_01_intake_structure() -> void:
 	assert_not_null(level.get_node_or_null("Checkpoint1"))
 	assert_not_null(level.get_node_or_null("LevelExit"))
 	assert_not_null(level.get_node_or_null("Hud"))
+	assert_not_null(level.get_node_or_null("World/WallNorthShape"))
+	assert_not_null(level.get_node_or_null("World/WallSouthShape"))
+	assert_not_null(level.get_node_or_null("Arena1/Doors/SouthDoor"))
+	assert_not_null(level.get_node_or_null("Arena2/Doors/SouthDoor"))
+	assert_not_null(level.get_node_or_null("Hud/Root/GradePanel/Box/RetryButton"))
 
 	watch_signals(arena1)
 	arena1.start()
@@ -156,6 +161,21 @@ func test_arena_waves_and_level_01_intake_structure() -> void:
 	assert_eq(arena1.alive_count, 2)
 	assert_signal_emitted(arena1, "started")
 	assert_signal_emitted(arena1, "wave_started")
+
+	# Restarting at checkpoint resets the active arena and refills siphon budget.
+	var player := level.get_node_or_null("Player") as Player
+	assert_not_null(player)
+	player._siphon_budget = 0.0
+	player.restart_checkpoint()
+	assert_false(arena1.is_active)
+	assert_eq(arena1.current_wave, -1)
+	assert_eq(arena1.alive_count, 0)
+	assert_almost_eq(player._siphon_budget, player.combat_data.siphon_cap_per_second, 0.001)
+
+	# Restarting arena1 again runs Wave 1 -> Wave 2 -> cleared cleanly.
+	arena1.start()
+	assert_eq(arena1.current_wave, 0)
+	assert_eq(arena1.alive_count, 2)
 
 	# Killing wave 1 enemies advances to wave 2.
 	arena1._on_enemy_died(null)

@@ -2,7 +2,6 @@ class_name Hud
 extends CanvasLayer
 
 var _player: Player
-var _active_status: String = ""
 
 @onready var _health_label: Label = %HealthLabel
 @onready var _armour_label: Label = %ArmourLabel
@@ -14,10 +13,12 @@ var _active_status: String = ""
 @onready var _grade_panel: PanelContainer = %GradePanel
 @onready var _grade_label: Label = %GradeLabel
 @onready var _stats_label: Label = %StatsLabel
+@onready var _retry_button: Button = %RetryButton
 
 
 func _ready() -> void:
 	_grade_panel.visible = false
+	_retry_button.pressed.connect(_on_retry_pressed)
 	_player = get_tree().get_first_node_in_group(&"player") as Player
 	if _player != null:
 		if _player.style != null:
@@ -85,7 +86,6 @@ func _connect_level_nodes() -> void:
 
 
 func set_status(text: String) -> void:
-	_active_status = text
 	if _status_label != null:
 		_status_label.text = text
 
@@ -100,3 +100,11 @@ func show_level_grade() -> void:
 		% [style.elapsed_time, style.kills, style.get_best_rank_name()]
 	)
 	_grade_panel.visible = true
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _on_retry_pressed() -> void:
+	var tree := get_tree()
+	if tree != null:
+		tree.reload_current_scene()

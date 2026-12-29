@@ -15,6 +15,7 @@ var alive_count: int = 0
 var _waves: Array[ArenaWave] = []
 var _spawns: Array[Marker3D] = []
 var _doors: Array[Node3D] = []
+var _spawned_enemies: Array[Enemy] = []
 var _trigger: Area3D
 
 
@@ -80,6 +81,7 @@ func _start_next_wave() -> void:
 		enemy.died.connect(_on_enemy_died)
 		add_child(enemy)
 		enemy.global_position = spawn_pos
+		_spawned_enemies.append(enemy)
 		alive_count += 1
 	wave_started.emit(current_wave + 1, _waves.size())
 	if alive_count <= 0:
@@ -95,8 +97,24 @@ func _on_enemy_died(_enemy: Enemy) -> void:
 func _finish_arena() -> void:
 	is_active = false
 	is_cleared = true
+	_spawned_enemies.clear()
 	_set_doors_locked(false)
 	cleared.emit(arena_name)
+
+
+func reset_arena() -> void:
+	if is_cleared:
+		return
+	is_active = false
+	current_wave = -1
+	alive_count = 0
+	for enemy: Enemy in _spawned_enemies:
+		if is_instance_valid(enemy):
+			enemy.queue_free()
+	_spawned_enemies.clear()
+	_set_doors_locked(false)
+	if _trigger != null:
+		_trigger.set_deferred(&"monitoring", true)
 
 
 func _set_doors_locked(locked: bool) -> void:
