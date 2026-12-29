@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/weapons/scrap_shotgun.gd" id="1_shotgun"]
+[ext_resource type="Resource" path="res://data/weapon_scrap_shotgun.tres" id="2_weapon_data"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shotgun"]
+albedo_color = Color(0.35, 0.35, 0.38, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shotgun"]
+material = SubResource("StandardMaterial3D_shotgun")
+size = Vector3(0.18, 0.16, 0.48)
+
+[node name="ScrapShotgun" type="Node3D"]
+script = ExtResource("1_shotgun")
+weapon_data = ExtResource("2_weapon_data")
+slot = 2
+
+[node name="Placeholder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.24, -0.45)
+mesh = SubResource("BoxMesh_shotgun")

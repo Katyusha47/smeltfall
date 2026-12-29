@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://vwsia7tsodmu"]
+
+[ext_resource type="PackedScene" path="res://game/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://game/enemies/husk.tscn" id="2_husk"]
+[ext_resource type="PackedScene" path="res://game/enemies/cantor.tscn" id="3_cantor"]
+[ext_resource type="PackedScene" path="res://game/fx/combat_fx.tscn" id="4_combat_fx"]
+
+[sub_resource type="Environment" id="Environment_arena"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.4, 0.45, 1)
+ambient_light_energy = 0.6
+fog_enabled = true
+fog_light_color = Color(0.08, 0.08, 0.1, 1)
+fog_density = 0.015
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grey"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ceiling"]
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_north"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(21, 6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_north"]
+size = Vector3(21, 6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_south"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(21, 6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_south"]
+size = Vector3(21, 6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_west"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(0.5, 6, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_west"]
+size = Vector3(0.5, 6, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_east"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(0.5, 6, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_east"]
+size = Vector3(0.5, 6, 20)
+
+[node name="TestArena" type="Node3D" unique_id=1576740881]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=764943886]
+environment = SubResource("Environment_arena")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1850536941]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=594346503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5)
+
+[node name="Player" parent="." unique_id=358436632 instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5)
+
+[node name="World" type="StaticBody3D" parent="." unique_id=1180766698]
+
+[node name="FloorMesh" type="MeshInstance3D" parent="World" unique_id=822308893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="FloorShape" type="CollisionShape3D" parent="World" unique_id=921845595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="CeilingMesh" type="MeshInstance3D" parent="World" unique_id=1370054523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.25, 0)
+mesh = SubResource("BoxMesh_ceiling")
+
+[node name="CeilingShape" type="CollisionShape3D" parent="World" unique_id=526818178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.25, 0)
+shape = SubResource("BoxShape3D_ceiling")
+
+[node name="WallNorthMesh" type="MeshInstance3D" parent="World" unique_id=905772400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10.25)
+mesh = SubResource("BoxMesh_wall_north")
+
+[node name="WallNorthShape" type="CollisionShape3D" parent="World" unique_id=1236182660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10.25)
+shape = SubResource("BoxShape3D_wall_north")
+
+[node name="WallSouthMesh" type="MeshInstance3D" parent="World" unique_id=1083444891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 10.25)
+mesh = SubResource("BoxMesh_wall_south")
+
+[node name="WallSouthShape" type="CollisionShape3D" parent="World" unique_id=464524310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 10.25)
+shape = SubResource("BoxShape3D_wall_south")
+
+[node name="WallWestMesh" type="MeshInstance3D" parent="World" unique_id=1201630736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.25, 3, 0)
+mesh = SubResource("BoxMesh_wall_west")
+
+[node name="WallWestShape" type="CollisionShape3D" parent="World" unique_id=948514247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.25, 3, 0)
+shape = SubResource("BoxShape3D_wall_west")
+
+[node name="WallEastMesh" type="MeshInstance3D" parent="World" unique_id=1531448243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 3, 0)
+mesh = SubResource("BoxMesh_wall_east")
+
+[node name="WallEastShape" type="CollisionShape3D" parent="World" unique_id=67215448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 3, 0)
+shape = SubResource("BoxShape3D_wall_east")
+
+[node name="CombatFx" parent="." unique_id=609789171 instance=ExtResource("4_combat_fx")]
+
+[node name="HuskA" parent="." unique_id=1602808496 instance=ExtResource("2_husk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.05, -3)
+
+[node name="HuskB" parent="." unique_id=2057759700 instance=ExtResource("2_husk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.05, -3)
+
+[node name="Cantor" parent="." unique_id=1683096841 instance=ExtResource("3_cantor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -6)

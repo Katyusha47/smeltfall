@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StyleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/style_data.gd" id="1_style_data"]
+
+[resource]
+script = ExtResource("1_style_data")
+rank_names = PackedStringArray("D", "C", "B", "A", "S", "SS", "SSS")
+rank_thresholds = PackedFloat32Array(0, 100, 250, 450, 700, 1000, 1400)
+max_points = 1600.0
+drain_per_second = 45.0
+damage_drop_points = 200.0
+parry_points = 150.0
+airborne_bonus = 1.5
+multikill_window = 1.5
+multikill_bonus = 0.5
+repeat_penalty_step = 0.25
+repeat_penalty_min = 0.25

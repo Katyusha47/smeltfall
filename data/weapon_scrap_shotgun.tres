@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/weapons/weapon_data.gd" id="1_weapon_data"]
+[ext_resource type="PackedScene" path="res://game/weapons/magnet_grenade.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_weapon_data")
+id = &"scrap_shotgun"
+display_name = "Scrap Shotgun"
+damage = 6.0
+power = 2
+fire_interval = 0.7
+spread_degrees = 8.0
+pellet_count = 10
+projectile_scene = ExtResource("2_projectile")
+projectile_speed = 24.0
+splash_radius = 0.0
+splash_fraction = 0.0
+recharge_time = 0.0
+shake_amount = 0.28
+pool_size = 6
+projectile_lifetime = 2.5
+alt_damage_min = 25.0
+alt_damage_max = 35.0
+alt_power = 3
+alt_charge_time = 0.0
+alt_cooldown = 1.2
+alt_spread_degrees = 0.5
+alt_splash_radius = 4.0
+alt_splash_fraction = 0.6
+alt_shake_amount = 0.35
+range_distance = 36.0
+pull_radius = 6.0
+pull_force = 18.0
+alt_knockback = 0.0

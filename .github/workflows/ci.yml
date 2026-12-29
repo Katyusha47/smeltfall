@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Lint, import and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install gdtoolkit
+        run: pip install gdtoolkit==4.8.0
+
+      - name: Lint GDScript
+        run: gdlint game tests
+
+      - name: Check formatting
+        run: gdformat --check game tests
+
+      - name: Set up Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0
+          use-dotnet: false
+          include-templates: false
+
+      - name: Import project
+        run: godot --headless --path . --import
+
+      - name: Run tests
+        run: >-
+          godot --headless --path . -s addons/gut/gut_cmdln.gd
+          -gdir=res://tests -ginclude_subdirs -gexit
+
+      - name: Smoke run game
+        run: godot --headless --path . --quit-after 5

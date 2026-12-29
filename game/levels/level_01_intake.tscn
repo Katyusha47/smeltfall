@@ -1,0 +1,217 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://game/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://game/fx/combat_fx.tscn" id="2_fx"]
+[ext_resource type="PackedScene" path="res://game/ui/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://game/levels/arena.gd" id="4_arena"]
+[ext_resource type="Script" path="res://game/levels/arena_wave.gd" id="5_wave"]
+[ext_resource type="Script" path="res://game/levels/checkpoint.gd" id="6_checkpoint"]
+[ext_resource type="Script" path="res://game/levels/level_exit.gd" id="7_exit"]
+[ext_resource type="PackedScene" path="res://game/enemies/husk.tscn" id="8_husk"]
+[ext_resource type="PackedScene" path="res://game/enemies/cantor.tscn" id="9_cantor"]
+[ext_resource type="PackedScene" path="res://game/enemies/bulwark.tscn" id="10_bulwark"]
+[ext_resource type="PackedScene" path="res://game/enemies/censer_drone.tscn" id="11_drone"]
+[ext_resource type="PackedScene" path="res://game/components/health_pickup.tscn" id="12_hp"]
+[ext_resource type="PackedScene" path="res://game/components/armour_pickup.tscn" id="13_ar"]
+
+[sub_resource type="Environment" id="Environment_level"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.42, 0.48, 1)
+ambient_light_energy = 0.65
+fog_enabled = true
+fog_light_color = Color(0.08, 0.08, 0.1, 1)
+fog_density = 0.012
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grey"]
+albedo_color = Color(0.46, 0.46, 0.48, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(24, 0.5, 68)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(24, 0.5, 68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_side"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(0.5, 8, 68)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_side"]
+size = Vector3(0.5, 8, 68)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_trigger"]
+size = Vector3(20, 4, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(24, 8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(24, 8, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cp"]
+size = Vector3(12, 4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
+size = Vector3(10, 4, 4)
+
+[node name="Level01Intake" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_level")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 28)
+
+[node name="CombatFx" parent="." instance=ExtResource("2_fx")]
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]
+
+[node name="World" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorMesh" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="FloorShape" type="CollisionShape3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="WallWestMesh" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 4, 0)
+mesh = SubResource("BoxMesh_wall_side")
+
+[node name="WallWestShape" type="CollisionShape3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 4, 0)
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="WallEastMesh" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 4, 0)
+mesh = SubResource("BoxMesh_wall_side")
+
+[node name="WallEastShape" type="CollisionShape3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 4, 0)
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="Arena1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+script = ExtResource("4_arena")
+arena_name = "LOADING YARD"
+
+[node name="Trigger" type="Area3D" parent="Arena1"]
+collision_layer = 64
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Arena1/Trigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_trigger")
+
+[node name="Doors" type="Node3D" parent="Arena1"]
+
+[node name="NorthDoor" type="StaticBody3D" parent="Arena1/Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -9)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Arena1/Doors/NorthDoor"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena1/Doors/NorthDoor"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="Spawns" type="Node3D" parent="Arena1"]
+
+[node name="S1" type="Marker3D" parent="Arena1/Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -4)
+
+[node name="S2" type="Marker3D" parent="Arena1/Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, -4)
+
+[node name="S3" type="Marker3D" parent="Arena1/Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -6)
+
+[node name="Wave1" type="Node" parent="Arena1"]
+script = ExtResource("5_wave")
+enemies = Array[PackedScene]([ExtResource("8_husk"), ExtResource("8_husk")])
+spawn_indices = PackedInt32Array(0, 1)
+
+[node name="Wave2" type="Node" parent="Arena1"]
+script = ExtResource("5_wave")
+enemies = Array[PackedScene]([ExtResource("8_husk"), ExtResource("9_cantor")])
+spawn_indices = PackedInt32Array(0, 2)
+
+[node name="Checkpoint1" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -2)
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("6_checkpoint")
+checkpoint_name = "PRESS HALL"
+
+[node name="Shape" type="CollisionShape3D" parent="Checkpoint1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_cp")
+
+[node name="HealthPickup1" parent="." instance=ExtResource("12_hp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -2)
+
+[node name="ArmourPickup1" parent="." instance=ExtResource("13_ar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -2)
+
+[node name="Arena2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+script = ExtResource("4_arena")
+arena_name = "FOUNDRY FLOOR"
+
+[node name="Trigger" type="Area3D" parent="Arena2"]
+collision_layer = 64
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Arena2/Trigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_trigger")
+
+[node name="Doors" type="Node3D" parent="Arena2"]
+
+[node name="NorthDoor" type="StaticBody3D" parent="Arena2/Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -9)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Arena2/Doors/NorthDoor"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena2/Doors/NorthDoor"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="Spawns" type="Node3D" parent="Arena2"]
+
+[node name="S1" type="Marker3D" parent="Arena2/Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -5)
+
+[node name="S2" type="Marker3D" parent="Arena2/Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.2, -3)
+
+[node name="S3" type="Marker3D" parent="Arena2/Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -3)
+
+[node name="Wave1" type="Node" parent="Arena2"]
+script = ExtResource("5_wave")
+enemies = Array[PackedScene]([ExtResource("10_bulwark"), ExtResource("11_drone")])
+spawn_indices = PackedInt32Array(0, 1)
+
+[node name="LevelExit" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -30)
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("7_exit")
+
+[node name="Shape" type="CollisionShape3D" parent="LevelExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_exit")

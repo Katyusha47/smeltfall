@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/fx/combat_fx.gd" id="1_combat_fx"]
+[ext_resource type="Resource" path="res://data/combat_fx.tres" id="2_fx_data"]
+
+[node name="CombatFx" type="Node3D" groups=["combat_fx"]]
+script = ExtResource("1_combat_fx")
+fx_data = ExtResource("2_fx_data")

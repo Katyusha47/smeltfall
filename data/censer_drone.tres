@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/enemies/enemy_data.gd" id="1_enemy_data"]
+[ext_resource type="PackedScene" path="res://game/enemies/censer_orb.tscn" id="2_orb"]
+
+[resource]
+script = ExtResource("1_enemy_data")
+id = &"censer_drone"
+display_name = "Censer Drone"
+max_health = 40.0
+armour = 2
+move_speed = 3.5
+strafe_speed = 4.5
+preferred_range = 8.0
+attack_damage = 16.0
+attack_power = 2
+attack_range = 16.0
+tell_duration = 0.55
+recover_duration = 0.7
+attack_cooldown = 2.0
+stagger_duration = 0.7
+style_points = 200
+gravity = 0.0
+separation_radius = 1.4
+projectile_scene = ExtResource("2_orb")
+projectile_speed = 10.0
+projectile_pool_size = 6
+projectile_lifetime = 5.0
+body_color = Color(0.75, 0.45, 0.15, 1)
+tell_color = Color(1, 0.95, 0.5, 1)
+hover_height = 3.2
+front_shield_angle_degrees = 0.0
+front_shield_multiplier = 1.0
+front_shield_pierce_power = 5
+charge_speed = 0.0
+charge_duration = 0.0

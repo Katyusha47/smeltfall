@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/enemies/enemy_data.gd" id="1_enemy_data"]
+[ext_resource type="PackedScene" path="res://game/enemies/cantor_bolt.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_enemy_data")
+id = &"cantor"
+display_name = "Cantor"
+max_health = 60.0
+armour = 2
+move_speed = 2.5
+strafe_speed = 3.0
+preferred_range = 7.0
+attack_damage = 14.0
+attack_power = 2
+attack_range = 12.0
+tell_duration = 0.6
+recover_duration = 0.9
+attack_cooldown = 2.2
+stagger_duration = 0.6
+style_points = 100
+gravity = 30.0
+separation_radius = 1.2
+projectile_scene = ExtResource("2_projectile")
+projectile_speed = 8.0
+projectile_pool_size = 8
+projectile_lifetime = 6.0
+body_color = Color(0.42, 0.2, 0.55, 1)
+tell_color = Color(1, 0.95, 0.7, 1)

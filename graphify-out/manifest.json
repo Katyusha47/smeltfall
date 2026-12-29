@@ -1,0 +1,302 @@
+{
+  "/mnt/redacted/project-game/smeltfall/game/core/game_settings.gd": {
+    "mtime": 1798437155.5744958,
+    "hash": "47935b943c734be8e78ecc107d1d4b91"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/core/state_machine.gd": {
+    "mtime": 1798382361.988681,
+    "hash": "7175241146506e0b91b0cc12d1c9bd71"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/core/damage_info.gd": {
+    "mtime": 1798433771.9365916,
+    "hash": "4d29eee5f3a51d3c56cd4a4712f1dc56"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/core/projectile_pool.gd": {
+    "mtime": 1798435091.7148092,
+    "hash": "25f8f4750f700b5732253e87026cb30b"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/components/stamina_component.gd": {
+    "mtime": 1798382361.997681,
+    "hash": "00ccb68a71859d223129de6f4c32c745"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/components/health_component.gd": {
+    "mtime": 1798433771.9365916,
+    "hash": "84b924012c06694eda026174e0ef3086"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/components/hurtbox.gd": {
+    "mtime": 1798436565.1829948,
+    "hash": "96758d4670fb2f18154f7a7864b28911"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/player_movement_data.gd": {
+    "mtime": 1798432560.782101,
+    "hash": "2f196ead27218a568e3b4558f2361ea1"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/player_motor.gd": {
+    "mtime": 1798382361.997681,
+    "hash": "1201706d66738a5b5bc078752baf6c56"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/player.gd": {
+    "mtime": 1798437186.8900785,
+    "hash": "9a389e7a745449246cab13a5d6b5a994"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/player_state.gd": {
+    "mtime": 1798382386.927266,
+    "hash": "142ac0271c5b4d6f15bbce2cc56bf80b"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/ground_state.gd": {
+    "mtime": 1798432582.979257,
+    "hash": "4645b36d7439d6b3a8967e1aebfe7ff1"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/slide_state.gd": {
+    "mtime": 1798382532.6442802,
+    "hash": "789604d145260ac2260685e21c351627"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/air_state.gd": {
+    "mtime": 1798432560.7831008,
+    "hash": "5b7919eb63162d35d3b820b7a81f3944"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/dash_state.gd": {
+    "mtime": 1798382509.309367,
+    "hash": "ff8aa0375300c57d0c6b6f7ab36b424e"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/slam_state.gd": {
+    "mtime": 1798382387.2372606,
+    "hash": "8af8be564c11333a7cf1a21bc2e88cbe"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/camera_rig.gd": {
+    "mtime": 1798437155.8429382,
+    "hash": "fd8f1fdafe80c2c18cc9834041451ba9"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/player.tscn": {
+    "mtime": 1798437135.8619454,
+    "hash": "2aa7de84565372dec25514d167906e15"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/player_hurtbox.gd": {
+    "mtime": 1798433771.9445915,
+    "hash": "e22150bc0e668aceb034b86c0efa88f8"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/player/player_combat_data.gd": {
+    "mtime": 1798434513.2644534,
+    "hash": "4d111f7e5abc26404c536f4cf51d6743"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/weapon_data.gd": {
+    "mtime": 1798434513.2634535,
+    "hash": "00258624cdcb4fbe001f4fb1e6a02ea6"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/projectile.gd": {
+    "mtime": 1798435091.7148092,
+    "hash": "dfb28f3ecaa719b0b14f4183bcaf8e10"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/weapon.gd": {
+    "mtime": 1798435091.724809,
+    "hash": "79f690ce3107d50196f300c3452991e3"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/weapon_holder.gd": {
+    "mtime": 1798435091.724809,
+    "hash": "f4936d6a7e0b6a0e137be7c5aa168e81"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/rivet_gun.gd": {
+    "mtime": 1798437155.995033,
+    "hash": "53572db08d57d40259dac35a36c9b381"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/saw_cleaver.gd": {
+    "mtime": 1798437156.0629282,
+    "hash": "5ad62c6db449f6cb6aaa78e356ff2ec8"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/rivet_projectile.tscn": {
+    "mtime": 1798437135.9178903,
+    "hash": "5ef541e9a71b8d05a49827977e58a3e8"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/rivet_gun.tscn": {
+    "mtime": 1798437118.3647816,
+    "hash": "e3de38a9b570cfc6f2894b2b7c95d779"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/weapons/saw_cleaver.tscn": {
+    "mtime": 1798437118.3667817,
+    "hash": "aa4a41487f3237be0280a3a84bdd8bec"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/enemies/enemy_data.gd": {
+    "mtime": 1798436565.1829948,
+    "hash": "6ca707b2b0b4e5089901919582f59a24"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/enemies/enemy.gd": {
+    "mtime": 1798437186.8903322,
+    "hash": "44096c8e8b437a1f891bf31b5ecba017"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/enemies/husk.gd": {
+    "mtime": 1798436765.7776864,
+    "hash": "79f66396bcec7dcc4702282a49c8163d"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/enemies/cantor.gd": {
+    "mtime": 1798436765.7776864,
+    "hash": "9516535d8ea3cf038cfccdc45c3bb867"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/enemies/cantor_bolt.tscn": {
+    "mtime": 1798437135.918386,
+    "hash": "96441e3ed31a0999be5d5f165200e6c7"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/enemies/husk.tscn": {
+    "mtime": 1798437135.9189773,
+    "hash": "cd76a817bf4ff41dd3e56514c2cd967a"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/enemies/cantor.tscn": {
+    "mtime": 1798437135.9195788,
+    "hash": "ab4fd091937bc860f6f9ad5dec9a172a"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/levels/test_arena.tscn": {
+    "mtime": 1798451762.0332987,
+    "hash": "c1c2e4313137eb92efd0a12daadb6346"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/fx/combat_fx_data.gd": {
+    "mtime": 1798434513.2854543,
+    "hash": "54afba9819a397bf6233b5706a08586e"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/fx/combat_fx.gd": {
+    "mtime": 1798437330.9570336,
+    "hash": "4a11e50c598356c0b1bb42d48feabfb1"
+  },
+  "/mnt/redacted/project-game/smeltfall/game/fx/combat_fx.tscn": {
+    "mtime": 1798437118.3667817,
+    "hash": "8947a00bb93d6cc4aaf3dbce45eedaf1"
+  },
+  "/mnt/redacted/project-game/smeltfall/data/player_movement.tres": {
+    "mtime": 1798451762.0361495,
+    "hash": "fe5dcc7abe731d16ba223c80923b030e"
+  },
+  "/mnt/redacted/project-game/smeltfall/data/player_combat.tres": {
+    "mtime": 1798437054.2552211,
+    "hash": "eb9a3dfd7e68dcf0558b3f685de53a37"
+  },
+  "/mnt/redacted/project-game/smeltfall/data/combat_fx.tres": {
+    "mtime": 1798437054.2552211,
+    "hash": "2bb8d68ae42704a1ed40b77a69b4b48d"
+  },
+  "/mnt/redacted/project-game/smeltfall/data/weapon_rivet_gun.tres": {
+    "mtime": 1798437054.2622213,
+    "hash": "6f7e1381a2aa3e7e64847395393bd55f"
+  },
+  "/mnt/redacted/project-game/smeltfall/data/husk.tres": {
+    "mtime": 1798437054.2622213,
+    "hash": "960f68b941d88bd05c7fe298c047c98e"
+  },
+  "/mnt/redacted/project-game/smeltfall/data/cantor.tres": {
+    "mtime": 1798437054.2622213,
+    "hash": "7cecc5b9189c4a3514d1ef8c6dba9c78"
+  },
+  "/mnt/redacted/project-game/smeltfall/tests/test_project_setup.gd": {
+    "mtime": 1798432597.4683592,
+    "hash": "c873ff7f40eedade3ec7931547cb187e"
+  },
+  "/mnt/redacted/project-game/smeltfall/tests/test_player_movement.gd": {
+    "mtime": 1798432645.3286958,
+    "hash": "73b5b5cb951e8957ba6b2fa657d76361"
+  },
+  "/mnt/redacted/project-game/smeltfall/tests/test_camera_and_settings.gd": {
+    "mtime": 1798382904.106321,
+    "hash": "072ab130ae26d2ea5bf2bb76e419ded9"
+  },
+  "/mnt/redacted/project-game/smeltfall/tests/test_run_and_slide_controls.gd": {
+    "mtime": 1798432607.842432,
+    "hash": "26be1d1072ad80df9200a8cd096d696e"
+  },
+  "/mnt/redacted/project-game/smeltfall/tests/test_damage_and_health.gd": {
+    "mtime": 1798441024.9343169,
+    "hash": "7ffe5c127042cbd6c42e1521d0a055b2"
+  },
+  "/mnt/redacted/project-game/smeltfall/tests/test_weapons_and_parry.gd": {
+    "mtime": 1798441042.0377567,
+    "hash": "fd91afc51f6087535d903476ba00b396"
+  },
+  "/mnt/redacted/project-game/smeltfall/tests/test_enemies_and_fx.gd": {
+    "mtime": 1798441017.4724338,
+    "hash": "ad62cc5f94d9abfcb5ec110fee270caf"
+  },
+  "/mnt/redacted/project-game/smeltfall/AGENTS.md": {
+    "mtime": 1798377208.9685278,
+    "hash": "96d5d7afc5bf543c2e479e1d057b5e47"
+  },
+  "/mnt/redacted/project-game/smeltfall/ARCHITECTURE.md": {
+    "mtime": 1798432607.8494322,
+    "hash": "afdf6719df69062f3cc5649724a06ce9"
+  },
+  "/mnt/redacted/project-game/smeltfall/ART_STYLE.md": {
+    "mtime": 1798377235.6264129,
+    "hash": "5d3107bb67a96bec439b26ef4084c805"
+  },
+  "/mnt/redacted/project-game/smeltfall/GDD.md": {
+    "mtime": 1798432607.8594322,
+    "hash": "ec39b6949b5639c1b0d646d048dfd07b"
+  },
+  "/mnt/redacted/project-game/smeltfall/PR.md": {
+    "mtime": 1798377214.1857975,
+    "hash": "760aa0392b3ae5f1b525ebae9efa7f73"
+  },
+  "/mnt/redacted/project-game/smeltfall/README.md": {
+    "mtime": 1798432607.8434322,
+    "hash": "75b044d5aa53b62872109568bb554401"
+  },
+  "/mnt/redacted/project-game/smeltfall/ROADMAP.md": {
+    "mtime": 1798441074.0891798,
+    "hash": "3ebd916cb631abf06aa3853c0c840b7f"
+  },
+  "/mnt/redacted/project-game/smeltfall/icon.svg": {
+    "mtime": 1798376100.491813,
+    "hash": "a16f2eed1b4496c4abf03d329708ba09"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_rivet_fire.wav": {
+    "mtime": 1798437118.4197822,
+    "hash": "b29b402b337641c5bcd686720e2b7651"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_rivet_alt.wav": {
+    "mtime": 1798437118.4507825,
+    "hash": "f85037db590ac2417e8314231f5c98b7"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_rivet_hit.wav": {
+    "mtime": 1798437118.4567826,
+    "hash": "918902b1dd3cc788db38fedc5b787e25"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_explosion.wav": {
+    "mtime": 1798437118.500783,
+    "hash": "88f4e6c6755a552c488299bc733c54fb"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_saw_swing.wav": {
+    "mtime": 1798437118.508783,
+    "hash": "1f3595620de291bd278be9cd2d858438"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_saw_hit.wav": {
+    "mtime": 1798437118.5237832,
+    "hash": "0bf063bc3c687fb145f30ca0501af5a1"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_parry.wav": {
+    "mtime": 1798437118.5587835,
+    "hash": "9d944fef49aaebad04120d5330d66a01"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_enemy_hit.wav": {
+    "mtime": 1798437118.5697837,
+    "hash": "2a5ac7cfe4861ab9ac55dbc1e45e57e3"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_enemy_die.wav": {
+    "mtime": 1798437118.617784,
+    "hash": "4ab838f25d038266d9809a9ccdcc239d"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_husk_tell.wav": {
+    "mtime": 1798437118.6417842,
+    "hash": "b846cef0a44346a5b0af39b1b5055aa5"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_husk_attack.wav": {
+    "mtime": 1798437118.6587844,
+    "hash": "baa284b063ea709efe154b00802ae364"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_cantor_tell.wav": {
+    "mtime": 1798437118.722785,
+    "hash": "fa828a7f22cd6ea72391a61db1b1580e"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_cantor_fire.wav": {
+    "mtime": 1798437118.7487853,
+    "hash": "a7f5810fe63a7476977c233d72c56cbf"
+  },
+  "/mnt/redacted/project-game/smeltfall/assets/audio/sfx_player_hurt.wav": {
+    "mtime": 1798437118.7637854,
+    "hash": "df15d2423d30012c105606c460f38525"
+  }
+}

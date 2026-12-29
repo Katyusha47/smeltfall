@@ -1,0 +1,46 @@
+# Godot cache (rebuilt on import)
+.godot/
+*.translation
+
+# Android build template
+/android/
+
+# Exported builds
+/build/
+/export/
+*.exe
+*.x86_64
+*.pck
+
+# Secrets
+.env
+.env.*
+*.keystore
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.directory
+
+# Logs
+*.log
+
+# Keep *.uid and *.import files in Git. Godot needs them.
+
+# Local-only docs (project root only)
+/*.md
+!/README.md
+!/CREDITS.md

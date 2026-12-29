@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/weapons/projectile.gd" id="1_projectile"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rivet"]
+shading_mode = 0
+albedo_color = Color(1, 0.2, 0.85, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rivet"]
+material = SubResource("StandardMaterial3D_rivet")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+shading_mode = 0
+albedo_color = Color(1, 0.95, 0.6, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_glow"]
+material = SubResource("StandardMaterial3D_glow")
+radius = 0.2
+height = 0.4
+
+[node name="RivetProjectile" type="Node3D"]
+script = ExtResource("1_projectile")
+
+[node name="Visual" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_rivet")
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("SphereMesh_glow")

@@ -1,0 +1,102 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://game/player/camera_rig.gd" id="2_head"]
+[ext_resource type="Script" path="res://game/core/state_machine.gd" id="3_state_machine"]
+[ext_resource type="Script" path="res://game/player/ground_state.gd" id="4_ground"]
+[ext_resource type="Script" path="res://game/player/air_state.gd" id="5_air"]
+[ext_resource type="Script" path="res://game/player/slide_state.gd" id="6_slide"]
+[ext_resource type="Script" path="res://game/player/dash_state.gd" id="7_dash"]
+[ext_resource type="Script" path="res://game/player/slam_state.gd" id="8_slam"]
+[ext_resource type="Script" path="res://game/components/stamina_component.gd" id="9_stamina"]
+[ext_resource type="Resource" path="res://data/player_movement.tres" id="10_movement_data"]
+[ext_resource type="Script" path="res://game/components/health_component.gd" id="11_health"]
+[ext_resource type="Script" path="res://game/player/player_hurtbox.gd" id="12_hurtbox"]
+[ext_resource type="Resource" path="res://data/player_combat.tres" id="13_combat_data"]
+[ext_resource type="Script" path="res://game/weapons/weapon_holder.gd" id="14_weapon_holder"]
+[ext_resource type="PackedScene" path="res://game/weapons/rivet_gun.tscn" id="15_rivet_gun"]
+[ext_resource type="PackedScene" path="res://game/weapons/saw_cleaver.tscn" id="16_saw_cleaver"]
+[ext_resource type="PackedScene" path="res://game/weapons/scrap_shotgun.tscn" id="17_scrap_shotgun"]
+[ext_resource type="PackedScene" path="res://game/weapons/rail_spike.tscn" id="18_rail_spike"]
+[ext_resource type="Script" path="res://game/core/style_tracker.gd" id="19_style_tracker"]
+[ext_resource type="Resource" path="res://data/style_data.tres" id="20_style_data"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurtbox"]
+radius = 0.45
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_player")
+movement_data = ExtResource("10_movement_data")
+combat_data = ExtResource("13_combat_data")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Head" type="Node3D" parent="."]
+script = ExtResource("2_head")
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 100.0
+keep_aspect = 0
+
+[node name="WeaponHolder" type="Node3D" parent="Head/Camera3D"]
+script = ExtResource("14_weapon_holder")
+
+[node name="RivetGun" parent="Head/Camera3D/WeaponHolder" instance=ExtResource("15_rivet_gun")]
+
+[node name="SawCleaver" parent="Head/Camera3D/WeaponHolder" instance=ExtResource("16_saw_cleaver")]
+
+[node name="ScrapShotgun" parent="Head/Camera3D/WeaponHolder" instance=ExtResource("17_scrap_shotgun")]
+
+[node name="RailSpike" parent="Head/Camera3D/WeaponHolder" instance=ExtResource("18_rail_spike")]
+
+[node name="MeleeRay" type="RayCast3D" parent="Head/Camera3D"]
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_state_machine")
+initial_state = &"ground"
+
+[node name="Ground" type="Node" parent="StateMachine"]
+script = ExtResource("4_ground")
+
+[node name="Air" type="Node" parent="StateMachine"]
+script = ExtResource("5_air")
+
+[node name="Slide" type="Node" parent="StateMachine"]
+script = ExtResource("6_slide")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("7_dash")
+
+[node name="Slam" type="Node" parent="StateMachine"]
+script = ExtResource("8_slam")
+
+[node name="StaminaComponent" type="Node" parent="."]
+script = ExtResource("9_stamina")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("11_health")
+max_health = 100.0
+max_armour = 100.0
+armour_absorption = 0.6
+
+[node name="Hurtbox" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("12_hurtbox")
+
+[node name="StyleTracker" type="Node" parent="."]
+script = ExtResource("19_style_tracker")
+style_data = ExtResource("20_style_data")
