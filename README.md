@@ -35,13 +35,3 @@ godot --path .
 | Weapons | 1-4, mouse wheel |
 | Restart from checkpoint | R |
 
-## Documentation
-
-| File | Contents |
-|---|---|
-| [GDD.md](GDD.md) | Game design: movement, weapons, enemies, scoring |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How the code and scenes are organised |
-| [ART_STYLE.md](ART_STYLE.md) | PS1 look, shader, asset budgets, audio |
-| [ROADMAP.md](ROADMAP.md) | Milestones and exit criteria |
-| [AGENTS.md](AGENTS.md) | Rules for AI coding agents |
-| [PR.md](PR.md) | Branches, commits, pull requests |
