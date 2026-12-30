@@ -28,7 +28,7 @@ func _ready() -> void:
 				_player.style.points,
 				_player.style.style_data.max_points
 			)
-	_connect_level_nodes()
+	_connect_level_nodes.call_deferred()
 
 
 func _process(_delta: float) -> void:

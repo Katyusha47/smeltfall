@@ -85,6 +85,22 @@ func test_test_arena_contains_m2_enemies_and_fx() -> void:
 	var arena := scene.instantiate()
 	add_child_autofree(arena)
 	assert_not_null(arena.get_node_or_null("CombatFx"))
+	var asset_visual := arena.get_node_or_null("AssetTestVisual") as Node3D
+	assert_not_null(asset_visual)
+	var skeleton := asset_visual.get_node_or_null("SkeletonPlaceholder") as Node3D
+	assert_not_null(skeleton)
+	var skull := skeleton.get_node_or_null("Skull") as MeshInstance3D
+	assert_not_null(skull)
+	var psx_material := skull.material_override as ShaderMaterial
+	assert_not_null(psx_material)
+	assert_not_null(psx_material.get_shader_parameter(&"albedo_tex"))
+	var texture_sample := asset_visual.get_node_or_null("TextureSample") as MeshInstance3D
+	assert_not_null(texture_sample)
+	assert_eq(texture_sample.material_override, psx_material)
+	var room_sound := asset_visual.get_node_or_null("RoomSound") as AudioStreamPlayer3D
+	assert_not_null(room_sound)
+	assert_not_null(room_sound.stream)
+	assert_true(room_sound.playing)
 	assert_not_null(arena.get_node_or_null("HuskA"))
 	assert_not_null(arena.get_node_or_null("HuskB"))
 	assert_not_null(arena.get_node_or_null("Cantor"))

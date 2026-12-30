@@ -1,0 +1,78 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://game/levels/asset_test_material.tres" id="1_material"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_test_room_metal_hit.wav" id="2_sound"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_skull"]
+radius = 0.28
+height = 0.48
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_rib"]
+size = Vector3(0.52, 0.08, 0.16)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bone"]
+radius = 0.07
+height = 0.62
+radial_segments = 6
+rings = 3
+
+[sub_resource type="BoxMesh" id="BoxMesh_texture_sample"]
+size = Vector3(3, 3, 0.12)
+
+[node name="AssetTestVisual" type="Node3D"]
+
+[node name="SkeletonPlaceholder" type="Node3D" parent="."]
+
+[node name="Skull" type="MeshInstance3D" parent="SkeletonPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 0)
+mesh = SubResource("SphereMesh_skull")
+material_override = ExtResource("1_material")
+
+[node name="RibTop" type="MeshInstance3D" parent="SkeletonPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+mesh = SubResource("BoxMesh_rib")
+material_override = ExtResource("1_material")
+
+[node name="RibMiddle" type="MeshInstance3D" parent="SkeletonPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_rib")
+material_override = ExtResource("1_material")
+
+[node name="RibBottom" type="MeshInstance3D" parent="SkeletonPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+mesh = SubResource("BoxMesh_rib")
+material_override = ExtResource("1_material")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="SkeletonPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.22, 0)
+mesh = SubResource("CapsuleMesh_bone")
+material_override = ExtResource("1_material")
+
+[node name="ArmRight" type="MeshInstance3D" parent="SkeletonPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.22, 0)
+mesh = SubResource("CapsuleMesh_bone")
+material_override = ExtResource("1_material")
+
+[node name="LegLeft" type="MeshInstance3D" parent="SkeletonPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.37, 0)
+mesh = SubResource("CapsuleMesh_bone")
+material_override = ExtResource("1_material")
+
+[node name="LegRight" type="MeshInstance3D" parent="SkeletonPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.37, 0)
+mesh = SubResource("CapsuleMesh_bone")
+material_override = ExtResource("1_material")
+
+[node name="TextureSample" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -4.8)
+mesh = SubResource("BoxMesh_texture_sample")
+material_override = ExtResource("1_material")
+
+[node name="RoomSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+stream = ExtResource("2_sound")
+volume_db = -4.0
+autoplay = true
+max_distance = 24.0

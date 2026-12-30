@@ -1,5 +1,7 @@
 extends GutTest
 
+const LEVEL_SCENE := preload("res://game/levels/level_01_intake.tscn")
+
 
 func _spawn_player() -> Player:
 	var scene := load("res://game/player/player.tscn") as PackedScene
@@ -136,7 +138,7 @@ func test_pickups_restore_health_and_armour() -> void:
 
 
 func test_arena_waves_and_level_01_intake_structure() -> void:
-	var scene := load("res://game/levels/level_01_intake.tscn") as PackedScene
+	var scene := LEVEL_SCENE
 	assert_not_null(scene)
 	var level := scene.instantiate()
 	add_child_autofree(level)
@@ -189,3 +191,20 @@ func test_arena_waves_and_level_01_intake_structure() -> void:
 	assert_true(arena1.is_cleared)
 	assert_false(arena1.is_active)
 	assert_signal_emitted(arena1, "cleared")
+
+
+func test_level_exit_shows_grade_in_hud() -> void:
+	var scene := LEVEL_SCENE
+	var level := scene.instantiate()
+	add_child_autofree(level)
+	await wait_process_frames(1)
+
+	var player := level.get_node("Player") as Player
+	var hud := level.get_node("Hud") as Hud
+	var level_exit := level.get_node("LevelExit") as LevelExit
+	var grade_panel := hud.get_node("Root/GradePanel") as Control
+	assert_false(grade_panel.visible)
+
+	level_exit._on_body_entered(player)
+
+	assert_true(grade_panel.visible)

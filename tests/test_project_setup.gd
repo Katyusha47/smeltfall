@@ -33,8 +33,10 @@ const EXPECTED_LAYERS: Array[String] = [
 
 
 func test_display_settings_match_art_style() -> void:
-	assert_eq(ProjectSettings.get_setting("display/window/size/viewport_width"), 640)
-	assert_eq(ProjectSettings.get_setting("display/window/size/viewport_height"), 360)
+	assert_eq(ProjectSettings.get_setting("display/window/size/viewport_width"), 1366)
+	assert_eq(ProjectSettings.get_setting("display/window/size/viewport_height"), 768)
+	assert_eq(ProjectSettings.get_setting("display/window/size/window_width_override"), 1366)
+	assert_eq(ProjectSettings.get_setting("display/window/size/window_height_override"), 768)
 	assert_eq(ProjectSettings.get_setting("display/window/stretch/mode"), "viewport")
 	assert_eq(ProjectSettings.get_setting("display/window/stretch/aspect"), "keep")
 	assert_eq(ProjectSettings.get_setting("display/window/stretch/scale_mode"), "integer")
